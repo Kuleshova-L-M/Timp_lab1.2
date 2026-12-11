@@ -1,0 +1,165 @@
+\doxysection{Класс Table\+Cipher}
+\hypertarget{classTableCipher}{}\label{classTableCipher}\index{TableCipher@{TableCipher}}
+
+
+Шифрование методом табличной маршрутной перестановки  
+
+
+
+
+{\ttfamily \#include $<$Table\+Cipher.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classTableCipher_a0e44b17b083f7ebfc610079f543dbbd8}\label{classTableCipher_a0e44b17b083f7ebfc610079f543dbbd8} 
+{\bfseries Table\+Cipher} ()=delete
+\begin{DoxyCompactList}\small\item\em Запрет конструктора по умолчанию \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classTableCipher_a5f467a8cff0198e50023a3c62a7a359d}{Table\+Cipher}} (int k)
+\begin{DoxyCompactList}\small\item\em Конструктор для установки ключа (количества столбцов) \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classTableCipher_a924d1cf6836c72c5be4a683ada5ddd7a}{encrypt}} (const std\+::wstring \&open\+\_\+text) const
+\begin{DoxyCompactList}\small\item\em Зашифрование открытого текста \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classTableCipher_abd310d68bb4e8f0e1619d3b1fa73164d}{decrypt}} (const std\+::wstring \&cipher\+\_\+text) const
+\begin{DoxyCompactList}\small\item\em Расшифрование шифротекста \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+std\+::wstring \mbox{\hyperlink{classTableCipher_a354ea18056144da999227978615be7d1}{get\+Valid\+Open\+Text}} (const std\+::wstring \&s) const
+\begin{DoxyCompactList}\small\item\em Проверка корректности открытого текста \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classTableCipher_a44befe40be6ac30e70e35c21d21d6804}{get\+Valid\+Cipher\+Text}} (const std\+::wstring \&s) const
+\begin{DoxyCompactList}\small\item\em Проверка корректности зашифрованного текста \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classTableCipher_aaba8d844f9bb60de90c823fdbf21bb4b}\label{classTableCipher_aaba8d844f9bb60de90c823fdbf21bb4b} 
+int {\bfseries key}
+\begin{DoxyCompactList}\small\item\em Количество столбцов таблицы (ключ) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Шифрование методом табличной маршрутной перестановки 
+
+Количество столбцов таблицы задаётся в конструкторе. Запись выполняется по горизонтали слева направо и сверху вниз, считывание — сверху вниз и справа налево. 
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classTableCipher_a5f467a8cff0198e50023a3c62a7a359d}\label{classTableCipher_a5f467a8cff0198e50023a3c62a7a359d} 
+\index{TableCipher@{TableCipher}!TableCipher@{TableCipher}}
+\index{TableCipher@{TableCipher}!TableCipher@{TableCipher}}
+\doxysubsubsection{\texorpdfstring{TableCipher()}{TableCipher()}}
+{\footnotesize\ttfamily Table\+Cipher\+::\+Table\+Cipher (\begin{DoxyParamCaption}\item[{int}]{k }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Конструктор для установки ключа (количества столбцов) 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em k} & Количество столбцов таблицы \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если количество столбцов некорректно (например, меньше или равно нулю) \\
+\hline
+\end{DoxyExceptions}
+
+
+\doxysubsection{Методы}
+\Hypertarget{classTableCipher_abd310d68bb4e8f0e1619d3b1fa73164d}\label{classTableCipher_abd310d68bb4e8f0e1619d3b1fa73164d} 
+\index{TableCipher@{TableCipher}!decrypt@{decrypt}}
+\index{decrypt@{decrypt}!TableCipher@{TableCipher}}
+\doxysubsubsection{\texorpdfstring{decrypt()}{decrypt()}}
+{\footnotesize\ttfamily std\+::wstring Table\+Cipher\+::decrypt (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{cipher\+\_\+text }\end{DoxyParamCaption}) const}
+
+
+
+Расшифрование шифротекста 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em cipher\+\_\+text} & Зашифрованный текст \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованная строка 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если шифротекст некорректен или ключ не подходит для текста \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTableCipher_a924d1cf6836c72c5be4a683ada5ddd7a}\label{classTableCipher_a924d1cf6836c72c5be4a683ada5ddd7a} 
+\index{TableCipher@{TableCipher}!encrypt@{encrypt}}
+\index{encrypt@{encrypt}!TableCipher@{TableCipher}}
+\doxysubsubsection{\texorpdfstring{encrypt()}{encrypt()}}
+{\footnotesize\ttfamily std\+::wstring Table\+Cipher\+::encrypt (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{open\+\_\+text }\end{DoxyParamCaption}) const}
+
+
+
+Зашифрование открытого текста 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em open\+\_\+text} & Открытый текст \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованная строка 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если открытый текст некорректен или ключ не подходит для текста \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTableCipher_a44befe40be6ac30e70e35c21d21d6804}\label{classTableCipher_a44befe40be6ac30e70e35c21d21d6804} 
+\index{TableCipher@{TableCipher}!getValidCipherText@{getValidCipherText}}
+\index{getValidCipherText@{getValidCipherText}!TableCipher@{TableCipher}}
+\doxysubsubsection{\texorpdfstring{getValidCipherText()}{getValidCipherText()}}
+{\footnotesize\ttfamily std\+::wstring Table\+Cipher\+::get\+Valid\+Cipher\+Text (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверка корректности зашифрованного текста 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em s} & Исходный зашифрованный текст \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Проверенный шифротекст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если шифротекст пуст или содержит недопустимые символы \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTableCipher_a354ea18056144da999227978615be7d1}\label{classTableCipher_a354ea18056144da999227978615be7d1} 
+\index{TableCipher@{TableCipher}!getValidOpenText@{getValidOpenText}}
+\index{getValidOpenText@{getValidOpenText}!TableCipher@{TableCipher}}
+\doxysubsubsection{\texorpdfstring{getValidOpenText()}{getValidOpenText()}}
+{\footnotesize\ttfamily std\+::wstring Table\+Cipher\+::get\+Valid\+Open\+Text (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверка корректности открытого текста 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em s} & Исходный открытый текст \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Проверенный открытый текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если открытый текст пуст или некорректен \\
+\hline
+\end{DoxyExceptions}
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{TableCipher_8h}{Table\+Cipher.\+h}}\item 
+Table\+Cipher.\+cpp\end{DoxyCompactItemize}
